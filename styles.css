@@ -1,0 +1,194 @@
+/* Diseño Mobile First - Base */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    margin: 0;
+    padding: 20px;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 600px;
+    margin: 0 auto;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+header {
+    background: linear-gradient(135deg, #50b3a2 0%, #3d8b87 100%);
+    color: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-bottom: 3px solid #e8491d;
+}
+
+h1 {
+    text-transform: uppercase;
+    margin: 0;
+    font-size: clamp(24px, 5vw, 32px);
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-align: center;
+    padding: 30px 10px;
+}
+
+.input-section {
+    display: flex;
+    gap: 10px;
+    padding: 20px;
+    background: #f9f9f9;
+    flex-wrap: wrap;
+}
+
+#task-input {
+    flex: 1;
+    min-width: 200px;
+    padding: 12px 15px;
+    border: 2px solid #e0e0e0;
+    border-radius: 6px;
+    font-size: 16px;
+    transition: border-color 0.3s ease;
+}
+
+#task-input:focus {
+    outline: none;
+    border-color: #50b3a2;
+    box-shadow: 0 0 0 3px rgba(80, 179, 162, 0.1);
+}
+
+#add-task-btn {
+    padding: 12px 24px;
+    background: #50b3a2;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+#add-task-btn:hover {
+    background: #3d8b87;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(80, 179, 162, 0.3);
+}
+
+#add-task-btn:active {
+    transform: translateY(0);
+}
+
+.task-list-section {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px;
+}
+
+#task-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+#task-list li {
+    background: white;
+    border-left: 4px solid #50b3a2;
+    padding: 15px;
+    margin-bottom: 12px;
+    border-radius: 6px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+}
+
+#task-list li:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transform: translateX(4px);
+}
+
+/* Tablets (768px y arriba) */
+@media (min-width: 768px) {
+    body {
+        padding: 40px 20px;
+    }
+
+    .container {
+        max-width: 700px;
+    }
+
+    header {
+        padding: 40px 30px;
+    }
+
+    h1 {
+        font-size: 36px;
+    }
+
+    .input-section {
+        padding: 25px;
+        gap: 12px;
+    }
+
+    #task-input {
+        padding: 14px 18px;
+        font-size: 17px;
+    }
+
+    #add-task-btn {
+        padding: 14px 32px;
+        font-size: 17px;
+    }
+
+    .task-list-section {
+        padding: 25px;
+    }
+
+    #task-list li {
+        padding: 18px;
+        margin-bottom: 15px;
+    }
+}
+
+/* Desktops (1024px y arriba) */
+@media (min-width: 1024px) {
+    body {
+        padding: 60px 20px;
+    }
+
+    .container {
+        max-width: 800px;
+    }
+
+    header {
+        padding: 50px 40px;
+    }
+
+    h1 {
+        font-size: 42px;
+    }
+
+    .input-section {
+        padding: 30px;
+    }
+
+    #task-input {
+        min-width: 300px;
+    }
+
+    .task-list-section {
+        max-height: 500px;
+        padding: 30px;
+    }
+}
